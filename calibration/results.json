@@ -1,0 +1,375 @@
+{
+ "units": 116,
+ "pass_boundaries": 5085,
+ "group_build_units_with_pass_difference": 0,
+ "group_build_units_with_output_difference": 0,
+ "faults": {
+  "17163": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/synthesis/src/two_qubit_decompose/basis_decomposer.rs": {
+     "added": 17,
+     "added_executable": 14,
+     "added_ran": {
+      "356": 170365,
+      "360": 170365,
+      "390": 170365,
+      "471": 170365,
+      "472": 170365,
+      "473": 170365,
+      "474": 170365,
+      "475": 170375,
+      "476": 170365
+     },
+     "removed": 9,
+     "removed_executable": 8,
+     "removed_ran": {
+      "356": 170365,
+      "360": 170365,
+      "390": 170365,
+      "465": 170365,
+      "466": 170365,
+      "467": 170365,
+      "468": 170365,
+      "469": 7
+     }
+    }
+   }
+  },
+  "16963": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/transpiler/src/passes/commutation_analysis.rs": {
+     "added": 5,
+     "added_executable": 4,
+     "added_ran": {
+      "54": 208
+     },
+     "removed": 7,
+     "removed_executable": 7,
+     "removed_ran": {
+      "54": 208
+     }
+    },
+    "crates/transpiler/src/passes/commutation_cancellation.rs": {
+     "added": 5,
+     "added_executable": 4,
+     "added_ran": {
+      "112": 208,
+      "119": 208,
+      "120": 208,
+      "121": 208
+     },
+     "removed": 7,
+     "removed_executable": 6,
+     "removed_ran": {
+      "117": 208,
+      "118": 208,
+      "119": 208,
+      "120": 208,
+      "121": 208,
+      "123": 208
+     }
+    }
+   }
+  },
+  "16884": {
+   "language": "Rust",
+   "changed_line_ran": false,
+   "files": {
+    "crates/transpiler/src/passes/consolidate_blocks.rs": {
+     "added": 2,
+     "added_executable": 2,
+     "added_ran": {},
+     "removed": 2,
+     "removed_executable": 2,
+     "removed_ran": {}
+    }
+   }
+  },
+  "16752": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/circuit/src/parameter/symbol_expr.rs": {
+     "added": 48,
+     "added_executable": 36,
+     "added_ran": {
+      "1508": 36,
+      "1509": 36
+     },
+     "removed": 7,
+     "removed_executable": 6,
+     "removed_ran": {
+      "1481": 36,
+      "1482": 36
+     }
+    }
+   }
+  },
+  "16283": {
+   "language": "Rust",
+   "changed_line_ran": false,
+   "files": {
+    "crates/circuit/src/parameter/symbol_expr.rs": {
+     "added": 46,
+     "added_executable": 41,
+     "added_ran": {},
+     "removed": 67,
+     "removed_executable": 51,
+     "removed_ran": {}
+    }
+   }
+  },
+  "16656": {
+   "language": "Rust",
+   "changed_line_ran": false,
+   "files": {
+    "crates/circuit/src/dag_circuit.rs": {
+     "added": 2,
+     "added_executable": 2,
+     "added_ran": {},
+     "removed": 2,
+     "removed_executable": 2,
+     "removed_ran": {}
+    }
+   }
+  },
+  "16599": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/transpiler/src/passes/commutation_cancellation.rs": {
+     "added": 1,
+     "added_executable": 1,
+     "added_ran": {
+      "344": 54
+     },
+     "removed": 1,
+     "removed_executable": 1,
+     "removed_ran": {
+      "342": 54
+     }
+    }
+   }
+  },
+  "16402": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/transpiler/src/passes/commutation_cancellation.rs": {
+     "added": 6,
+     "added_executable": 6,
+     "added_ran": {
+      "325": 35,
+      "326": 35,
+      "327": 35,
+      "328": 35,
+      "329": 35,
+      "330": 35
+     },
+     "removed": 2,
+     "removed_executable": 2,
+     "removed_ran": {
+      "327": 35,
+      "328": 35
+     }
+    }
+   }
+  },
+  "16476": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/transpiler/src/target/mod.rs": {
+     "added": 8,
+     "added_executable": 2,
+     "added_ran": {
+      "334": 116
+     },
+     "removed": 6,
+     "removed_executable": 5,
+     "removed_ran": {
+      "329": 116
+     }
+    }
+   }
+  },
+  "16153": {
+   "language": "Rust",
+   "changed_line_ran": true,
+   "files": {
+    "crates/transpiler/src/passes/inverse_cancellation.rs": {
+     "added": 51,
+     "added_executable": 17,
+     "added_ran": {
+      "257": 868,
+      "258": 868,
+      "259": 125
+     },
+     "removed": 17,
+     "removed_executable": 12,
+     "removed_ran": {
+      "237": 868,
+      "238": 868,
+      "239": 125
+     }
+    }
+   }
+  },
+  "16637": {
+   "language": "Python",
+   "changed_line_ran": false,
+   "changed_lines_run_fixed": {
+    "qiskit/transpiler/passes/layout/sabre_layout.py": []
+   },
+   "changed_lines_run_faulty": {
+    "qiskit/transpiler/passes/layout/sabre_layout.py": []
+   },
+   "functions_run": [
+    "SabreLayout.__init__"
+   ],
+   "calls": 116,
+   "units_function_differs": 0,
+   "units_pass_differs": 0,
+   "units_output_differs": 0,
+   "units_crash_clean": 0,
+   "units_crash_faulty": 0
+  },
+  "16988": {
+   "language": "Python",
+   "changed_line_ran": true,
+   "changed_lines_run_fixed": {
+    "qiskit/transpiler/coupling.py": [
+     64,
+     319,
+     320,
+     363,
+     364
+    ]
+   },
+   "changed_lines_run_faulty": {
+    "qiskit/transpiler/coupling.py": [
+     62,
+     315,
+     355
+    ]
+   },
+   "functions_run": [
+    "CouplingMap.__init__",
+    "CouplingMap.from_heavy_hex",
+    "CouplingMap.from_line"
+   ],
+   "calls": 1280,
+   "units_function_differs": 0,
+   "units_pass_differs": 0,
+   "units_output_differs": 0,
+   "units_crash_clean": 0,
+   "units_crash_faulty": 0
+  },
+  "13945": {
+   "language": "Python",
+   "changed_line_ran": false,
+   "changed_lines_run_fixed": {
+    "qiskit/transpiler/passes/optimization/elide_permutations.py": [],
+    "qiskit/transpiler/passes/routing/star_prerouting.py": []
+   },
+   "changed_lines_run_faulty": {
+    "qiskit/transpiler/passes/optimization/elide_permutations.py": [],
+    "qiskit/transpiler/passes/routing/star_prerouting.py": []
+   },
+   "functions_run": [
+    "ElidePermutations.run"
+   ],
+   "calls": 58,
+   "units_function_differs": 0,
+   "units_pass_differs": 0,
+   "units_output_differs": 0,
+   "units_crash_clean": 0,
+   "units_crash_faulty": 0
+  },
+  "15623": {
+   "language": "Python",
+   "changed_line_ran": true,
+   "changed_lines_run_fixed": {
+    "qiskit/circuit/quantumcircuit.py": [],
+    "qiskit/transpiler/passes/layout/sabre_layout.py": [
+     307,
+     308,
+     309,
+     313
+    ]
+   },
+   "changed_lines_run_faulty": {
+    "qiskit/circuit/quantumcircuit.py": [],
+    "qiskit/transpiler/passes/layout/sabre_layout.py": [
+     307
+    ]
+   },
+   "functions_run": [
+    "SabreLayout.run"
+   ],
+   "calls": 64,
+   "units_function_differs": 0,
+   "units_pass_differs": 0,
+   "units_output_differs": 0,
+   "units_crash_clean": 0,
+   "units_crash_faulty": 0
+  },
+  "14943": {
+   "language": "Python",
+   "changed_line_ran": true,
+   "changed_lines_run_fixed": {
+    "qiskit/passmanager/base_tasks.py": [
+     110
+    ]
+   },
+   "changed_lines_run_faulty": {
+    "qiskit/passmanager/base_tasks.py": [
+     110
+    ]
+   },
+   "functions_run": [
+    "GenericPass.execute"
+   ],
+   "calls": 5085,
+   "units_function_differs": 0,
+   "units_pass_differs": 0,
+   "units_output_differs": 0,
+   "units_crash_clean": 0,
+   "units_crash_faulty": 0
+  }
+ },
+ "positive_control": {
+  "17163": {
+   "inputs": 29,
+   "outputs_that_differ": 9
+  },
+  "13945": {
+   "inputs": 15,
+   "outputs_that_differ": 6
+  },
+  "16402": {
+   "inputs": 8,
+   "outputs_that_differ": 4
+  },
+  "16599": {
+   "inputs": 3,
+   "outputs_that_differ": 2
+  },
+  "16153": {
+   "inputs": 8,
+   "outputs_that_differ": 2
+  },
+  "16884": {
+   "inputs": 1,
+   "outputs_that_differ": 1
+  },
+  "16656": {
+   "inputs": 1,
+   "outputs_that_differ": 0
+  }
+ }
+}
