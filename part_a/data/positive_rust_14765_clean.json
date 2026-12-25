@@ -1,0 +1,37 @@
+{
+ "crates/transpiler/src/target/mod.rs:552": [
+  25,
+  0,
+  "let py = _operation_class.py();"
+ ],
+ "crates/transpiler/src/target/mod.rs:614": [
+  10,
+  0,
+  "let matching_params = match (obj_at_index, params) {"
+ ],
+ "crates/transpiler/src/target/mod.rs:615": [
+  4,
+  0,
+  "(Param::Float(obj_f), Param::Float(param_f)) => obj_f == param_f,"
+ ],
+ "crates/transpiler/src/target/mod.rs:616": [
+  5,
+  0,
+  "(Param::ParameterExpression(_), _) => true,"
+ ],
+ "crates/transpiler/src/target/mod.rs:617": [
+  1,
+  0,
+  "_ => Python::with_gil(|py| {"
+ ],
+ "crates/transpiler/src/target/mod.rs:618": [
+  1,
+  0,
+  "python_compare(py, params, &obj_params[index])"
+ ],
+ "crates/transpiler/src/target/mod.rs:619": [
+  1,
+  0,
+  "})?,"
+ ]
+}

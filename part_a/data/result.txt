@@ -1,0 +1,9 @@
+11940 1.2.4 final ran | lines run clean 11 faulty 10 | calls 3 3 | null same True | TRIGGER SEEN True
+12637 1.2.4 final ran | lines run clean 4 faulty 0 | calls 1 1 | null same True | TRIGGER SEEN True
+12742 1.2.4 final ran | lines run clean 1 faulty 0 | calls 4 2 | null same True | TRIGGER SEEN True
+14304 2.0.3 final ran | lines run clean 9 faulty 6 | calls 6 6 | null same True | TRIGGER SEEN True
+14186 2.1.2 final ran | lines run clean 3 faulty 1 | calls 16 16 | null same True | TRIGGER SEEN True
+14330 2.1.2 final ran | lines run clean 1 faulty 1 | calls 8 8 | null same True | TRIGGER SEEN True
+14716 2.2.3 final ran | lines run clean 1 faulty 0 | calls 2 2 | null same True | TRIGGER SEEN True
+14728 2.2.3 final ran | lines run clean 41 faulty 69 | calls 118 277 | null same True | TRIGGER SEEN True
+14938 2.2.3 final ran | lines run clean 9 faulty 2 | calls 6 6 | null same True | TRIGGER SEEN True

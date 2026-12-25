@@ -1,0 +1,42 @@
+{
+ "crates/accelerate/src/circuit_library/pauli_evolution.rs:247": [
+  1761,
+  162,
+  "times.push(time); // note we do not multiply by 2 here, this is already done Pyt"
+ ],
+ "crates/accelerate/src/circuit_library/pauli_evolution.rs:274": [
+  0,
+  0,
+  "global_phase = multiply_param(&global_phase, -0.5, py);"
+ ],
+ "crates/accelerate/src/synthesis/evolution/pauli_network.rs:214": [
+  0,
+  0,
+  "global_phase = radd_param(global_phase, multiply_param(&angles[i], -0.5, py), py"
+ ],
+ "crates/circuit/src/operations.rs:2348": [
+  0,
+  0,
+  "match [&param1, &param2] {"
+ ],
+ "crates/circuit/src/operations.rs:2350": [
+  0,
+  0,
+  "[Param::Float(theta), Param::ParameterExpression(_lambda)] => {"
+ ],
+ "crates/circuit/src/operations.rs:2351": [
+  0,
+  0,
+  "add_param(&param2, *theta, py)"
+ ],
+ "crates/circuit/src/operations.rs:2353": [
+  0,
+  0,
+  "[Param::ParameterExpression(_theta), Param::Float(lambda)] => {"
+ ],
+ "crates/circuit/src/operations.rs:2354": [
+  0,
+  0,
+  "add_param(&param1, *lambda, py)"
+ ]
+}

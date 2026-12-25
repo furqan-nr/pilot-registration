@@ -1,0 +1,3374 @@
+{
+ "rules_sha256": "d19389c896d5d2881101224ab27626d3a2d518832fa45bc48859355323537cbf",
+ "counts": {
+  "faults": 15,
+  "verdicts": {
+   "no": 7,
+   "yes": 8
+  },
+  "noticed_with_crash": 8,
+  "noticed_without_crash": 3,
+  "noticed_by_screen_without_crash": 1,
+  "noticed_by_matched": 2,
+  "noticed_by_crash": 5,
+  "only_crash": 5,
+  "with_assertion": 15,
+  "per_check": {
+   "crash": 5,
+   "exact": 0,
+   "structural": 0,
+   "quality": 1,
+   "performance": 1,
+   "contract": 1,
+   "contract_v2": 0,
+   "mr1": 0,
+   "global_phase": 1,
+   "probe": 1,
+   "determinism": 0
+  },
+  "S1": 4,
+  "S2": 1,
+  "S3_as_released": 4,
+  "S3_expanded": 5,
+  "S4_input_reaches_the_fault": 15
+ },
+ "post_hoc_14304_test_order": {
+  "hits": [
+   [
+    "multiple_plugins | plugin.run 2 h,s,sdg",
+    "S2_structural_always",
+    "{'out_of_basis': ['t', 'tdg']}"
+   ],
+   [
+    "multiple_plugins | plugin.run 2 h,s,sdg",
+    "quality",
+    "{'rule': 'rule2_depth_worse', 'twoq': (0, 0), 'depth': (3, 607)}"
+   ],
+   [
+    "plugin | plugin.run h,s",
+    "S2_structural_always",
+    "{'out_of_basis': ['t', 'tdg']}"
+   ],
+   [
+    "plugin | plugin.run h,s",
+    "quality",
+    "{'rule': 'rule2_depth_worse', 'twoq': (0, 0), 'depth': (3, 607)}"
+   ],
+   [
+    "unitary_synthesis | pm.run",
+    "quality",
+    "{'rule': 'rule2_depth_worse', 'twoq': (1, 1), 'depth': (8, 614)}"
+   ]
+  ],
+  "calls": {
+   "multiple_plugins | plugin.run 1 h,t,tdg": "same",
+   "multiple_plugins | plugin.run 2 h,s,sdg": "differs",
+   "multiple_plugins | plugin.run 3 h,t,tdg": "same",
+   "plugin | plugin.run h,s": "differs",
+   "unitary_synthesis | pm.run": "differs"
+  }
+ },
+ "faults": [
+  {
+   "fault": "11940",
+   "base": "1.2.4",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 3,
+    "confirmed": 3,
+    "confirmed_whole_file_once": 3,
+    "noticed": true,
+    "how": {
+     "AssertionError": 3
+    },
+    "example": "AssertionError: None != (ClassicalRegister(3, 'cr'), 7)",
+    "tests": [
+     "test.python.circuit.test_instruction_repeat.TestRepeatInt1Q::test_conditional",
+     "test.python.circuit.test_instruction_repeat.TestRepeatInt2Q::test_conditional",
+     "test.python.circuit.test_instruction_repeat.TestRepeatIntMeasure::test_measure_conditional"
+    ]
+   },
+   "process_deaths": [],
+   "units": 3,
+   "calls": 6,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "non_unitary": 3
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "the call gives no basis and no coupling map": 3
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 3,
+      "check raised KeyError: Clbit(ClassicalRegister(3, 'cr'), 2)": 2,
+      "check raised KeyError: Clbit(ClassicalRegister(3, 'cr'), 1)": 1
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 6
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 3
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 3
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 3
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "non_unitary": 3
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "check raised KeyError: Clbit(ClassicalRegister(3, 'cr'), 0)": 2,
+      "non_unitary": 1
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "the call gives no basis and no coupling map": 3
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 3,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 3
+     }
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {
+    "quality": [
+     "1q | definition",
+     3,
+     "check raised KeyError: Clbit(ClassicalRegister(3, 'cr'), 1)"
+    ],
+    "probe": [
+     "1q | definition",
+     2,
+     "check raised KeyError: Clbit(ClassicalRegister(3, 'cr'), 0)"
+    ]
+   },
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 9,
+    "of": 9,
+    "units": 3,
+    "of_units": 3,
+    "units_without_difference": [],
+    "examples": [
+     "1q | repeat",
+     "1q | see condition",
+     "1q | definition",
+     "2q | repeat",
+     "2q | see condition",
+     "2q | definition"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "12637",
+   "base": "1.2.4",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 1,
+    "confirmed": 1,
+    "confirmed_whole_file_once": 1,
+    "noticed": true,
+    "how": {
+     "AssertionError": 1
+    },
+    "example": "AssertionError: DAGCircuitError not raised",
+    "tests": [
+     "test.python.dagcircuit.test_dagcircuit.TestReplaceBlock::test_invalid_replacement_size"
+    ]
+   },
+   "process_deaths": [],
+   "units": 1,
+   "calls": 1,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [
+    "invalid_size | replace_block_with_op"
+   ],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 1
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 1
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 1
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 1
+     }
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 1,
+    "of": 1,
+    "units": 1,
+    "of_units": 1,
+    "units_without_difference": [],
+    "examples": [
+     "invalid_size | replace_block_with_op"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "12742",
+   "base": "1.2.4",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 2,
+    "confirmed": 2,
+    "confirmed_whole_file_once": 2,
+    "noticed": true,
+    "how": {
+     "qiskit.circuit.exceptions.CircuitError": 2
+    },
+    "example": "qiskit.circuit.exceptions.CircuitError: \"to_matrix not defined for this <class '_SingletonC3SXGate'>\"",
+    "tests": [
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_special_cases_equivalent_to_controlled_base_gate",
+     "test.python.circuit.test_rust_equivalence.TestRustGateEquivalence::test_matrix"
+    ]
+   },
+   "process_deaths": [],
+   "units": 72,
+   "calls": 140,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": true,
+     "where": [
+      [
+       "special_11__SingletonC3SXGate | to_matrix",
+       "CircuitError: \"to_matrix not defined for this <class '_SingletonC3SXGate'>\"",
+       [
+        "/work/suite/sites/12742/qiskit/circuit/gate.py:63:to_matrix"
+       ]
+      ],
+      [
+       "rust_c3sx | to_matrix",
+       "CircuitError: \"to_matrix not defined for this <class '_SingletonC3SXGate'>\"",
+       [
+        "/work/suite/sites/12742/qiskit/circuit/gate.py:63:to_matrix"
+       ]
+      ]
+     ],
+     "calls": 2
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 136,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 4
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the released code uses the exact tier here": 140
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 136,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 4
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 140
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 140
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 140
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 140
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 136,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 4
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 136,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 4
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call gives no basis and no coupling map": 140
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 19,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 121
+     }
+    }
+   },
+   "noticed_by": [
+    "crash"
+   ],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 4,
+    "of": 140,
+    "units": 2,
+    "of_units": 72,
+    "units_without_difference": [
+     "rust_ccx",
+     "rust_ccz",
+     "rust_ch",
+     "rust_cp",
+     "rust_crx",
+     "rust_cry"
+    ],
+    "examples": [
+     "special_11__SingletonC3SXGate | to_matrix",
+     "special_11__SingletonC3SXGate | definition",
+     "rust_c3sx | to_matrix",
+     "rust_c3sx | rust _to_matrix"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    },
+    "expanded": {
+     "extracted": 2,
+     "valid_on_clean": 2,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "12752",
+   "base": "1.4.6",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 14,
+    "confirmed": 14,
+    "confirmed_whole_file_once": 14,
+    "noticed": true,
+    "how": {
+     "AssertionError": 1,
+     "AttributeError": 2,
+     "TypeError": 11
+    },
+    "example": "AssertionError: 0 != 1",
+    "tests": [
+     "test.python.circuit.test_annotated_operation.TestAnnotatedOperationClass::test_binding_annotated_gate",
+     "test.python.circuit.test_annotated_operation.TestAnnotatedOperationClass::test_invalid_params_access",
+     "test.python.circuit.test_annotated_operation.TestAnnotatedOperationClass::test_params_access",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_01_RXGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_02_RYGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_03_RZGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_04_RXXGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_05_RYYGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_06_RZXGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_07_RZZGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_08_UGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_09_U3Gate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_10_XXMinusYYGate",
+     "test.python.circuit.test_controlled_gate.TestControlledGate::test_mc_failure_without_annotation_11_XXPlusYYGate"
+    ]
+   },
+   "process_deaths": [],
+   "units": 14,
+   "calls": 51,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [
+    "invalid_params | set params",
+    "invalid_params | validate_parameter",
+    "mc_RXGate | control(5, annotated=False)",
+    "mc_RYGate | control(5, annotated=False)",
+    "mc_RZGate | control(5, annotated=False)",
+    "mc_RXXGate | control(5, annotated=False)",
+    "mc_RYYGate | control(5, annotated=False)",
+    "mc_RZXGate | control(5, annotated=False)",
+    "mc_RZZGate | control(5, annotated=False)",
+    "mc_UGate | control(5, annotated=False)",
+    "mc_U3Gate | control(5, annotated=False)",
+    "mc_XXMinusYYGate | control(5, annotated=False)",
+    "mc_XXPlusYYGate | control(5, annotated=False)"
+   ],
+   "checks": {
+    "crash": {
+     "noticed": true,
+     "where": [
+      [
+       "binding | assign_parameters",
+       "ValueError: Mismatching number of values and parameters. For partial binding please pass a mapping of {parameter: value} pairs.",
+       [
+        "/work/suite/sites/12752/qiskit/circuit/quantumcircuit.py:4377:assign_parameters"
+       ]
+      ],
+      [
+       "invalid_params | read params",
+       "AttributeError: 'AnnotatedOperation' object has no attribute 'params'",
+       []
+      ],
+      [
+       "params_access | read params",
+       "AttributeError: 'AnnotatedOperation' object has no attribute 'params'",
+       []
+      ],
+      [
+       "mc_RXGate | control(5)",
+       "TypeError: ParameterExpression with unbound parameters (dict_keys([Parameter(theta)])) cannot be cast to a float.",
+       [
+        "/work/suite/sites/12752/qiskit/circuit/parameterexpression.py:554:__float__"
+       ]
+      ]
+     ],
+     "calls": 14
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 24
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 13,
+      "the released code uses the exact tier here": 11
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 36,
+      "the result is not a circuit": 15
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 51
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 13,
+      "no layout is recorded": 11
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 13,
+      "no layout is recorded": 11
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 13,
+      "no layout is recorded": 11
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 24
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 24
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 27,
+      "no result, the call raised": 24
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 23,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 28
+     }
+    }
+   },
+   "noticed_by": [
+    "crash"
+   ],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 64,
+    "of": 64,
+    "units": 14,
+    "of_units": 14,
+    "units_without_difference": [],
+    "examples": [
+     "binding | see num_parameters",
+     "binding | assign_parameters",
+     "binding | see bound.num_parameters",
+     "invalid_params | read params",
+     "invalid_params | set params",
+     "invalid_params | validate_parameter"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    },
+    "expanded": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "13634",
+   "base": "1.4.6",
+   "rust": true,
+   "with_assertion": {
+    "triggers": 3,
+    "confirmed": 3,
+    "confirmed_whole_file_once": 3,
+    "noticed": true,
+    "how": {
+     "AssertionError": 1,
+     "pyo3_runtime.PanicException": 2
+    },
+    "example": "AssertionError: The two circuits are not equal.\nLeft circuit:\nglobal phase: 5.2832\n     \nq_0: \n     \nq_1: \n     \n\nRight circuit:\nglobal phase: 4.2832\n     \nq_0: \n     \nq_1:",
+    "tests": [
+     "test.python.circuit.library.test_evolution_gate.TestEvolutionGate::test_all_identity",
+     "test.python.circuit.library.test_evolution_gate.TestEvolutionGate::test_global_phase",
+     "test.python.circuit.library.test_evolved_op_ansatz.TestHamiltonianVariationalAnsatz::test_evolution_with_identity"
+    ]
+   },
+   "process_deaths": [],
+   "units": 3,
+   "calls": 5,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": true,
+     "where": [
+      [
+       "global_phase | definition",
+       "PanicException: internal error: entered unreachable code",
+       [
+        "/work/suite/b/site_1.4.6_13634/qiskit/synthesis/evolution/product_formula.py:164:synthesize"
+       ]
+      ],
+      [
+       "ansatz | hamiltonian_variational_ansatz",
+       "PanicException: internal error: entered unreachable code",
+       [
+        "/work/suite/b/site_1.4.6_13634/qiskit/circuit/library/n_local/evolved_operator_ansatz.py:144:evolved_operator_ansatz"
+       ]
+      ]
+     ],
+     "calls": 2
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 1,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no result, the call raised": 1
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "the released code uses the exact tier here": 2
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 1,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 4
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 5
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 2
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 2
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no layout is recorded": 2
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 1,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no result, the call raised": 1
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 1,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "no result, the call raised": 1
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 3,
+      "the call gives no basis and no coupling map": 2
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 3,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 2
+     }
+    }
+   },
+   "noticed_by": [
+    "crash"
+   ],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 5,
+    "of": 5,
+    "units": 3,
+    "of_units": 3,
+    "units_without_difference": [],
+    "examples": [
+     "all_identity | definition",
+     "global_phase | definition",
+     "global_phase | assign_parameters",
+     "ansatz | hamiltonian_variational_ansatz",
+     "ansatz | assign_parameters"
+    ]
+   },
+   "S1_noticed_by": [
+    "global_phase",
+    "probe"
+   ],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    },
+    "expanded": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "14304",
+   "base": "2.0.3",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 3,
+    "confirmed": 3,
+    "confirmed_whole_file_once": 0,
+    "noticed": true,
+    "how": {
+     "AssertionError": 3
+    },
+    "example": "AssertionError: {'h', 'tdg', 't'} not less than or equal to {'h', 'sdg', 's'}",
+    "tests": [
+     "test.python.transpiler.test_solovay_kitaev.TestSolovayKitaev::test_multiple_plugins",
+     "test.python.transpiler.test_solovay_kitaev.TestSolovayKitaev::test_plugin",
+     "test.python.transpiler.test_solovay_kitaev.TestSolovayKitaev::test_unitary_synthesis"
+    ]
+   },
+   "process_deaths": [],
+   "units": 3,
+   "calls": 5,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [
+      "unitary_synthesis | pm.run (alarm on clean)",
+      "plugin | plugin.run h,s (alarm on clean)",
+      "multiple_plugins | plugin.run 1 h,t,tdg (alarm on clean)",
+      "multiple_plugins | plugin.run 2 h,s,sdg (alarm on clean)",
+      "multiple_plugins | plugin.run 3 h,t,tdg (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the released code uses the exact tier here": 5
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 5,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [
+      "plugin | plugin.run h,s (alarm on clean)",
+      "multiple_plugins | plugin.run 1 h,t,tdg (alarm on clean)",
+      "multiple_plugins | plugin.run 3 h,t,tdg (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 5
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 5
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 5
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "circuits differ by more than a global phase (semantic difference \u2014 use the semantic oracle)": 5
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [
+      "unitary_synthesis | pm.run (alarm on clean)",
+      "plugin | plugin.run h,s (alarm on clean)",
+      "multiple_plugins | plugin.run 1 h,t,tdg (alarm on clean)",
+      "multiple_plugins | plugin.run 2 h,s,sdg (alarm on clean)",
+      "multiple_plugins | plugin.run 3 h,t,tdg (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "S2_structural_always": {
+     "noticed": true,
+     "calls": 2,
+     "where": [
+      [
+       "multiple_plugins | plugin.run 1 h,t,tdg",
+       "{'out_of_basis': ['s']}"
+      ],
+      [
+       "multiple_plugins | plugin.run 3 h,t,tdg",
+       "{'out_of_basis': ['s']}"
+      ]
+     ],
+     "silent_on_both": 2,
+     "alarm_on_clean": [
+      "unitary_synthesis | pm.run (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 5,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 2,
+    "of": 5,
+    "units": 1,
+    "of_units": 3,
+    "units_without_difference": [
+     "plugin",
+     "unitary_synthesis"
+    ],
+    "examples": [
+     "multiple_plugins | plugin.run 1 h,t,tdg",
+     "multiple_plugins | plugin.run 3 h,t,tdg"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": true,
+   "S3": {
+    "as_released": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 3,
+     "valid_on_clean": 3,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "14186",
+   "base": "2.1.2",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 16,
+    "confirmed": 16,
+    "confirmed_whole_file_once": 16,
+    "noticed": true,
+    "how": {
+     "AssertionError": 16
+    },
+    "example": "AssertionError: {} != {'experiment_id': '1234', 'execution_number': 4}\n- {}\n+ {'execution_number': 4, 'experiment_id': '1234'}",
+    "tests": [
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_09",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_10",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_11",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_12",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_21",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_22",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_23",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_24",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_33",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_34",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_35",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_36",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_45",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_46",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_47",
+     "test.python.transpiler.test_preset_passmanagers.TestGeneratePresetPassManagers::test_preserves_circuit_metadata_48"
+    ]
+   },
+   "process_deaths": [],
+   "units": 16,
+   "calls": 16,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "ancilla_added": 16
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "ancilla or too large for exact check": 16
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "ancilla_added": 16
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 16,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 32,
+    "of": 32,
+    "units": 16,
+    "of_units": 16,
+    "units_without_difference": [],
+    "examples": [
+     "row09_level0_default_default | pm.run",
+     "row09_level0_default_default | see metadata and name",
+     "row10_level0_default_translator | pm.run",
+     "row10_level0_default_translator | see metadata and name",
+     "row11_level0_sabre_default | pm.run",
+     "row11_level0_sabre_default | see metadata and name"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 16,
+     "valid_on_clean": 16,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "14330",
+   "base": "2.1.2",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 8,
+    "confirmed": 8,
+    "confirmed_whole_file_once": 8,
+    "noticed": true,
+    "how": {
+     "TypeError": 8
+    },
+    "example": "TypeError: unsupported operand type(s) for %: 'qiskit._accelerate.circuit.classical.expr.Stretch' and 'int'",
+    "tests": [
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_1",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_2",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_3",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_4",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_5",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_6",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_7",
+     "test.python.compiler.test_transpiler.TestTranspile::test_stretch_integration_with_alignment_8"
+    ]
+   },
+   "process_deaths": [],
+   "units": 8,
+   "calls": 8,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": true,
+     "where": [
+      [
+       "row1_level0_controlflow0 | transpile",
+       "TypeError: unsupported operand type(s) for %: 'qiskit._accelerate.circuit.classical.expr.Stretch' and 'int'",
+       [
+        "/work/suite/sites/14330/qiskit/transpiler/passes/scheduling/alignments/check_durations.py:68:run"
+       ]
+      ],
+      [
+       "row2_level0_controlflow1 | transpile",
+       "TypeError: unsupported operand type(s) for %: 'qiskit._accelerate.circuit.classical.expr.Stretch' and 'int'",
+       [
+        "/work/suite/sites/14330/qiskit/transpiler/passes/scheduling/alignments/check_durations.py:68:run"
+       ]
+      ],
+      [
+       "row3_level1_controlflow0 | transpile",
+       "TypeError: unsupported operand type(s) for %: 'qiskit._accelerate.circuit.classical.expr.Stretch' and 'int'",
+       [
+        "/work/suite/sites/14330/qiskit/transpiler/passes/scheduling/alignments/check_durations.py:68:run"
+       ]
+      ],
+      [
+       "row4_level1_controlflow1 | transpile",
+       "TypeError: unsupported operand type(s) for %: 'qiskit._accelerate.circuit.classical.expr.Stretch' and 'int'",
+       [
+        "/work/suite/sites/14330/qiskit/transpiler/passes/scheduling/alignments/check_durations.py:68:run"
+       ]
+      ]
+     ],
+     "calls": 8
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "non_unitary": 8
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 8
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 8
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 8
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 8
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 8
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "ancilla or too large for exact check": 8
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "non_unitary": 8
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "non_unitary": 8
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 8
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [
+      "row1_level0_controlflow0 | transpile (alarm on clean)",
+      "row2_level0_controlflow1 | transpile (alarm on clean)",
+      "row3_level1_controlflow0 | transpile (alarm on clean)",
+      "row4_level1_controlflow1 | transpile (alarm on clean)",
+      "row5_level2_controlflow0 | transpile (alarm on clean)",
+      "row6_level2_controlflow1 | transpile (alarm on clean)",
+      "row7_level3_controlflow0 | transpile (alarm on clean)",
+      "row8_level3_controlflow1 | transpile (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {}
+    }
+   },
+   "noticed_by": [
+    "crash"
+   ],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 8,
+    "of": 8,
+    "units": 8,
+    "of_units": 8,
+    "units_without_difference": [],
+    "examples": [
+     "row1_level0_controlflow0 | transpile",
+     "row2_level0_controlflow1 | transpile",
+     "row3_level1_controlflow0 | transpile",
+     "row4_level1_controlflow1 | transpile",
+     "row5_level2_controlflow0 | transpile",
+     "row6_level2_controlflow1 | transpile"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 8,
+     "valid_on_clean": 8,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "14363",
+   "base": "2.1.2",
+   "rust": true,
+   "with_assertion": {
+    "triggers": 2,
+    "confirmed": 2,
+    "confirmed_whole_file_once": 2,
+    "noticed": true,
+    "how": {
+     "AssertionError": 2
+    },
+    "example": "AssertionError: False is not true",
+    "tests": [
+     "test.python.circuit.library.test_iqp.TestIQPLibrary::test_iqp_1_True",
+     "test.python.circuit.library.test_iqp.TestIQPLibrary::test_iqp_2_False"
+    ]
+   },
+   "process_deaths": [],
+   "units": 2,
+   "calls": 2,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 2
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 2,
+    "of": 2,
+    "units": 2,
+    "of_units": 2,
+    "units_without_difference": [],
+    "examples": [
+     "function | iqp",
+     "class | IQP"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 2,
+     "valid_on_clean": 2,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "14765",
+   "base": "2.1.2",
+   "rust": true,
+   "with_assertion": {
+    "triggers": 1,
+    "confirmed": 1,
+    "confirmed_whole_file_once": 1,
+    "noticed": true,
+    "how": {
+     "AssertionError": 1
+    },
+    "example": "AssertionError: True is not false",
+    "tests": [
+     "test.python.transpiler.test_target.TestTarget::test_instruction_supported_parameters"
+    ]
+   },
+   "process_deaths": [],
+   "units": 1,
+   "calls": 19,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 19
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 19
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 19
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 19
+     }
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 1,
+    "of": 19,
+    "units": 1,
+    "of_units": 1,
+    "units_without_difference": [],
+    "examples": [
+     "supported | query 7"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "14716",
+   "base": "2.2.3",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 1,
+    "confirmed": 1,
+    "confirmed_whole_file_once": 1,
+    "noticed": true,
+    "how": {
+     "AssertionError": 1
+    },
+    "example": "AssertionError: <qiskit.circuit.quantumcircuit.QuantumCircuit object at 0x7fafe11cd180> == <qiskit.circuit.quantumcircuit.QuantumCircuit object at 0x7fafe11cd230>",
+    "tests": [
+     "test.python.dagcircuit.test_dagcircuit.TestDagEquivalence::test_boxop_neq"
+    ]
+   },
+   "process_deaths": [],
+   "units": 1,
+   "calls": 4,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 4
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 4
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 4
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 4
+     }
+    }
+   },
+   "noticed_by": [],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "no",
+   "S4_differs_from_clean": {
+    "calls": 1,
+    "of": 4,
+    "units": 1,
+    "of_units": 1,
+    "units_without_difference": [],
+    "examples": [
+     "boxop_neq | circuit != (unit)"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "14728",
+   "base": "2.2.3",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 116,
+    "confirmed": 116,
+    "confirmed_whole_file_once": 0,
+    "noticed": true,
+    "how": {
+     "AssertionError": 53,
+     "AttributeError": 63
+    },
+    "example": "AssertionError: <qiskit.circuit.annotated_operation.AnnotatedOperation object at 0x7f86baad4ec0> is an instance of <class 'qiskit.circuit.annotated_operation.AnnotatedOperation'>",
+    "tests": [
+     "test.python.circuit.test_controlled_gate.TestControlledAnnotatedGate::test_controlled_cx",
+     "test.python.circuit.test_controlled_gate.TestControlledAnnotatedGate::test_controlled_x",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_43",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_49",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_61",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_67",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_79",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCorrectness::test_create_open_controlled_mcx_gates_85",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_02",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_04",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_06",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_08",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_10",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_12",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_14",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_16",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_18",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_20",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_22",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_24",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_26",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_28",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_30",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_32",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_34",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_36",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_38",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_39",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_40",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_41",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_42",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_44",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_45",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_46",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_47",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_48",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_50",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_51",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_52",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_53",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_54",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_56",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_57",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_58",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_59",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_60",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_62",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_63",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_64",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_65",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_66",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_68",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_69",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_70",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_71",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_72",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_74",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_75",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_76",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_77",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_78",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_80",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_81",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_82",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_83",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_84",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_86",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_87",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_88",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_89",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_mcx_gates_count_90",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_02",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_04",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_06",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_08",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_10",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_12",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_14",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_16",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_18",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_20",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_22",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_24",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_26",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_28",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_30",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_32",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_34",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_36",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_38",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_40",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_42",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_44",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_46",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_48",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_50",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_52",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_54",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_56",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_58",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_60",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_62",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_64",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_66",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_68",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_70",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_72",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_74",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_76",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_78",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_80",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_82",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_84",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_86",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_88",
+     "test.python.synthesis.test_multi_controlled_synthesis.TestMCSynthesisCounts::test_open_controlled_x_family_gates_count_90"
+    ]
+   },
+   "process_deaths": [],
+   "units": 116,
+   "calls": 226,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 108,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118,
+      "the released code uses the exact tier here": 108
+     }
+    },
+    "quality": {
+     "noticed": true,
+     "calls": 63,
+     "where": [
+      [
+       "count_family_44 | pm.run",
+       "{'rule': 'rule1_2q_worse', 'twoq': (36, 60), 'depth': (82, 120)}"
+      ],
+      [
+       "count_family_46 | pm.run",
+       "{'rule': 'rule1_2q_worse', 'twoq': (36, 60), 'depth': (82, 125)}"
+      ],
+      [
+       "count_family_48 | pm.run",
+       "{'rule': 'rule1_2q_worse', 'twoq': (36, 60), 'depth': (82, 121)}"
+      ],
+      [
+       "count_family_62 | pm.run",
+       "{'rule': 'rule1_2q_worse', 'twoq': (84, 120), 'depth': (150, 210)}"
+      ]
+     ],
+     "silent_on_both": 45,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 118
+     }
+    },
+    "performance": {
+     "noticed": true,
+     "calls": 68,
+     "where": [
+      [
+       "count_family_04 | pm.run",
+       "{'stage1': 0.475, 'stage2': 0.938, 'median_ms': [0.714, 1.053]}"
+      ],
+      [
+       "count_family_10 | pm.run",
+       "{'stage1': 0.465, 'stage2': 0.736, 'median_ms': [0.669, 0.98]}"
+      ],
+      [
+       "count_family_12 | pm.run",
+       "{'stage1': 0.735, 'stage2': 0.854, 'median_ms': [0.632, 1.096]}"
+      ],
+      [
+       "count_family_22 | pm.run",
+       "{'stage1': 0.758, 'stage2': 0.786, 'median_ms': [0.545, 0.958]}"
+      ]
+     ],
+     "silent_on_both": 1,
+     "alarm_on_clean": [
+      "count_family_02 | pm.run (alarm on clean)",
+      "count_family_06 | pm.run (alarm on clean)",
+      "count_family_08 | pm.run (alarm on clean)",
+      "count_family_14 | pm.run (alarm on clean)",
+      "count_family_16 | pm.run (alarm on clean)",
+      "count_family_20 | pm.run (alarm on clean)",
+      "count_family_32 | pm.run (alarm on clean)",
+      "count_family_36 | pm.run (alarm on clean)",
+      "count_family_38 | pm.run (alarm on clean)",
+      "count_family_46 | pm.run (alarm on clean)",
+      "count_family_52 | pm.run (alarm on clean)",
+      "count_family_54 | pm.run (alarm on clean)",
+      "count_family_60 | pm.run (alarm on clean)",
+      "count_family_80 | pm.run (alarm on clean)",
+      "count_family_82 | pm.run (alarm on clean)",
+      "count_family_84 | pm.run (alarm on clean)",
+      "count_family_88 | pm.run (alarm on clean)",
+      "count_mcx_02 | pm.run (alarm on clean)",
+      "count_mcx_06 | pm.run (alarm on clean)",
+      "count_mcx_08 | pm.run (alarm on clean)",
+      "count_mcx_12 | pm.run (alarm on clean)",
+      "count_mcx_20 | pm.run (alarm on clean)",
+      "count_mcx_22 | pm.run (alarm on clean)",
+      "count_mcx_24 | pm.run (alarm on clean)",
+      "count_mcx_26 | pm.run (alarm on clean)",
+      "count_mcx_28 | pm.run (alarm on clean)",
+      "count_mcx_30 | pm.run (alarm on clean)",
+      "count_mcx_38 | pm.run (alarm on clean)",
+      "count_mcx_41 | pm.run (alarm on clean)",
+      "count_mcx_42 | pm.run (alarm on clean)",
+      "count_mcx_50 | pm.run (alarm on clean)",
+      "count_mcx_62 | pm.run (alarm on clean)",
+      "count_mcx_65 | pm.run (alarm on clean)",
+      "count_mcx_74 | pm.run (alarm on clean)",
+      "count_mcx_75 | pm.run (alarm on clean)",
+      "count_mcx_81 | pm.run (alarm on clean)",
+      "count_mcx_88 | pm.run (alarm on clean)"
+     ],
+     "not_repeated": [
+      "count_family_18 | pm.run",
+      "count_family_58 | pm.run"
+     ],
+     "not_applicable": {
+      "not a compilation call": 118
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118,
+      "no layout is recorded": 108
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118,
+      "no layout is recorded": 108
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118,
+      "no layout is recorded": 108
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 108,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 108,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 108,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 118
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 108,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 118
+     }
+    }
+   },
+   "noticed_by": [
+    "quality",
+    "performance"
+   ],
+   "noticed_without_crash": true,
+   "partial": [
+    [
+     "performance",
+     "count_family_18 | pm.run"
+    ],
+    [
+     "performance",
+     "count_family_58 | pm.run"
+    ]
+   ],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 242,
+    "of": 334,
+    "units": 116,
+    "of_units": 116,
+    "units_without_difference": [],
+    "examples": [
+     "controlled_x | control(annotated=True)",
+     "controlled_cx | control(annotated=True)",
+     "open_mcx_43 | control",
+     "open_mcx_49 | control",
+     "open_mcx_61 | control",
+     "open_mcx_67 | control"
+    ]
+   },
+   "S1_noticed_by": [
+    "quality"
+   ],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 2,
+     "valid_on_clean": 2,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 116,
+     "valid_on_clean": 116,
+     "alarms": [],
+     "caught": false,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "14938",
+   "base": "2.2.3",
+   "rust": false,
+   "with_assertion": {
+    "triggers": 6,
+    "confirmed": 6,
+    "confirmed_whole_file_once": 6,
+    "noticed": true,
+    "how": {
+     "AssertionError": 6
+    },
+    "example": "AssertionError: Items in the first set but not the second:\n2",
+    "tests": [
+     "test.python.transpiler.test_vf2_layout.TestVF2LayoutSimple::test_complete_layout_with_idle_qubits_3",
+     "test.python.transpiler.test_vf2_layout.TestVF2LayoutSimple::test_complete_layout_with_idle_qubits_4",
+     "test.python.transpiler.test_vf2_post_layout.TestVF2PostLayout::test_complete_layout_with_idle_qubits_1",
+     "test.python.transpiler.test_vf2_post_layout.TestVF2PostLayout::test_complete_layout_with_idle_qubits_2",
+     "test.python.transpiler.test_vf2_post_layout.TestVF2PostLayout::test_complete_layout_with_idle_qubits_3",
+     "test.python.transpiler.test_vf2_post_layout.TestVF2PostLayout::test_complete_layout_with_idle_qubits_4"
+    ]
+   },
+   "process_deaths": [],
+   "units": 6,
+   "calls": 6,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 4,
+     "alarm_on_clean": [
+      "vf2_row3 | pass (alarm on clean)",
+      "vf2_row4 | pass (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {
+      "check raised KeyError: <Qubit uid=64>": 1,
+      "check raised KeyError: <Qubit uid=67>": 1
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the released code uses the exact tier here": 6
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 6,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 6,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "contract": {
+     "noticed": true,
+     "calls": 2,
+     "where": [
+      [
+       "vf2_row3 | pass",
+       "[('invalid_permutation', 'initial_index_layout=[1, 0] is not a permutation of range(3)'), ('layout_getter_raised', 'final_index_layout -> __error__:KeyError')]"
+      ],
+      [
+       "vf2_row4 | pass",
+       "[('invalid_permutation', 'initial_index_layout=[1, 0] is not a permutation of range(3)'), ('layout_getter_raised', 'final_index_layout -> __error__:KeyError')]"
+      ]
+     ],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 4
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [
+      "vf2_row3 | pass (alarm on clean)",
+      "vf2_row4 | pass (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 4
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 4
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 4,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "circuits differ by more than a global phase (semantic difference \u2014 use the semantic oracle)": 2
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 4,
+     "alarm_on_clean": [
+      "vf2_row3 | pass (alarm on clean)",
+      "vf2_row4 | pass (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {
+      "layout_getter_raised:KeyError": 2
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 6,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 6,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {}
+    }
+   },
+   "noticed_by": [
+    "contract"
+   ],
+   "noticed_without_crash": true,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 8,
+    "of": 12,
+    "units": 6,
+    "of_units": 6,
+    "units_without_difference": [],
+    "examples": [
+     "vf2_row3 | pass",
+     "vf2_row3 | see layout",
+     "vf2_row4 | pass",
+     "vf2_row4 | see layout",
+     "vf2post_row1 | see post_layout",
+     "vf2post_row2 | see post_layout"
+    ]
+   },
+   "S1_noticed_by": [
+    "contract"
+   ],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 0,
+     "valid_on_clean": null,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    },
+    "expanded": {
+     "extracted": 6,
+     "valid_on_clean": 6,
+     "alarms": [],
+     "caught": false,
+     "exposed": false
+    }
+   }
+  },
+  {
+   "fault": "16054",
+   "base": "2.4.2",
+   "rust": true,
+   "with_assertion": {
+    "triggers": 1,
+    "confirmed": 1,
+    "confirmed_whole_file_once": 1,
+    "noticed": true,
+    "how": {
+     "pyo3_runtime.PanicException": 1
+    },
+    "example": "pyo3_runtime.PanicException: Cannot clone pointer into Python heap without the thread being attached.",
+    "tests": [
+     "test.python.transpiler.test_remove_identity_equivalent.TestRemoveIdentityEquivalent::test_no_panic_on_parametervector_phase"
+    ]
+   },
+   "process_deaths": [],
+   "units": 1,
+   "calls": 1,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": true,
+     "where": [
+      [
+       "parametervector_phase | pass",
+       "PanicException: Cannot clone pointer into Python heap without the thread being attached.",
+       [
+        "/work/suite/b/site_2.4.2_16054/qiskit/transpiler/passes/optimization/remove_identity_equiv.py:74:run"
+       ]
+      ]
+     ],
+     "calls": 1
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "check raised TypeError: Parameter expression with unbound parameters {Symbol { name: \"v\", uuid: 1a0b88f2-3e78-4b29-8a18-35dd4d5e963b, index: Some(0), vector: Some(Py(0x7f1600128180)) }": 1
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "check raised TypeError: Parameter expression with unbound parameters {Symbol { name: \"v\", uuid: 1a0b88f2-3e78-4b29-8a18-35dd4d5e963b, index: Some(0), vector: Some(Py(0x7f1600128180)) }": 1
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no result, the call raised": 1
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 1
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 1
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 1
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no layout is recorded": 1
+     }
+    },
+    "global_phase": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "check raised TypeError: Parameter expression with unbound parameters {Symbol { name: \"v\", uuid: 1a0b88f2-3e78-4b29-8a18-35dd4d5e963b, index: Some(0), vector: Some(Py(0x7f1600128180)) }": 1
+     }
+    },
+    "probe": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "check raised TypeError: Parameter expression with unbound parameters {Symbol { name: \"v\", uuid: 1a0b88f2-3e78-4b29-8a18-35dd4d5e963b, index: Some(0), vector: Some(Py(0x7f1600128180)) }": 1
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call gives no basis and no coupling map": 1
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 1
+     }
+    }
+   },
+   "noticed_by": [
+    "crash"
+   ],
+   "noticed_without_crash": false,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 1,
+    "of": 1,
+    "units": 1,
+    "of_units": 1,
+    "units_without_difference": [],
+    "examples": [
+     "parametervector_phase | pass"
+    ]
+   },
+   "S1_noticed_by": [],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    },
+    "expanded": {
+     "extracted": 1,
+     "valid_on_clean": 1,
+     "alarms": [
+      "crash"
+     ],
+     "caught": true,
+     "exposed": true
+    }
+   }
+  },
+  {
+   "fault": "16362",
+   "base": "2.5.2",
+   "rust": true,
+   "with_assertion": {
+    "triggers": 4,
+    "confirmed": 4,
+    "confirmed_whole_file_once": 4,
+    "noticed": true,
+    "how": {
+     "AssertionError": 4
+    },
+    "example": "AssertionError: 0.4487989505128276 != 0.0",
+    "tests": [
+     "test.python.dagcircuit.test_dagcircuit.TestDagLayers::test_layers_do_not_copy_global_phase",
+     "test.python.dagcircuit.test_dagcircuit.TestDagLayers::test_serial_layers_do_not_copy_global_phase",
+     "test.python.transpiler.test_basic_swap.TestBasicSwap::test_preserves_global_phase",
+     "test.python.transpiler.test_basic_swap.TestBasicSwap::test_preserves_global_phase_when_swaps_inserted"
+    ]
+   },
+   "process_deaths": [],
+   "units": 4,
+   "calls": 4,
+   "silent_nondeterminism_of_clean": [],
+   "clean_raises_by_design": [],
+   "checks": {
+    "crash": {
+     "noticed": false,
+     "where": [],
+     "calls": 0
+    },
+    "exact": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 1,
+     "alarm_on_clean": [
+      "basic_swap_swap | pass.run (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "structural": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2,
+      "the released code uses the exact tier here": 2
+     }
+    },
+    "quality": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the result is not a circuit": 2
+     }
+    },
+    "performance": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "not a compilation call": 2
+     }
+    },
+    "contract": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2,
+      "no layout is recorded": 2
+     }
+    },
+    "contract_v2": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2,
+      "no layout is recorded": 2
+     }
+    },
+    "mr1": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2,
+      "no layout is recorded": 2
+     }
+    },
+    "global_phase": {
+     "noticed": true,
+     "calls": 1,
+     "where": [
+      [
+       "basic_swap_no_swap | pass.run",
+       "1.5"
+      ]
+     ],
+     "silent_on_both": 0,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2,
+      "circuits differ by more than a global phase (semantic difference \u2014 use the semantic oracle)": 1
+     }
+    },
+    "probe": {
+     "noticed": true,
+     "calls": 1,
+     "where": [
+      [
+       "basic_swap_no_swap | pass.run",
+       "(True, False, 1.5)"
+      ]
+     ],
+     "silent_on_both": 0,
+     "alarm_on_clean": [
+      "basic_swap_swap | pass.run (alarm on clean)"
+     ],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "S2_structural_always": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "the call has no input that its result must equal": 2
+     }
+    },
+    "determinism": {
+     "noticed": false,
+     "calls": 0,
+     "where": [],
+     "silent_on_both": 2,
+     "alarm_on_clean": [],
+     "not_repeated": [],
+     "not_applicable": {
+      "no circuit, or the fingerprint cannot be read": 2
+     }
+    }
+   },
+   "noticed_by": [
+    "global_phase",
+    "probe"
+   ],
+   "noticed_without_crash": true,
+   "partial": [],
+   "check_stopped_with_error_only_on_faulty": {},
+   "verdict": "yes",
+   "S4_differs_from_clean": {
+    "calls": 8,
+    "of": 8,
+    "units": 4,
+    "of_units": 4,
+    "units_without_difference": [],
+    "examples": [
+     "serial_layers | serial_layers",
+     "serial_layers | see phases",
+     "layers | layers",
+     "layers | see phases",
+     "basic_swap_no_swap | pass.run",
+     "basic_swap_no_swap | see phase and swaps"
+    ]
+   },
+   "S1_noticed_by": [
+    "global_phase",
+    "probe"
+   ],
+   "S2_noticed": false,
+   "S3": {
+    "as_released": {
+     "extracted": 4,
+     "valid_on_clean": 4,
+     "alarms": [],
+     "caught": false,
+     "exposed": true
+    },
+    "expanded": {
+     "extracted": 4,
+     "valid_on_clean": 4,
+     "alarms": [],
+     "caught": false,
+     "exposed": true
+    }
+   }
+  }
+ ]
+}

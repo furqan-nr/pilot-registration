@@ -1,0 +1,37 @@
+{
+ "fault": "14938",
+ "base": "2.2.3",
+ "live_items": 28256,
+ "items_killed_by_memory": [
+  "PX|G20261203.11|BasicSwap|low"
+ ],
+ "clean_fingerprints_equal_to_record": 28044,
+ "items_changed_function_ran": 2753,
+ "items_changed_line_ran_clean": 1071,
+ "items_not_traced_memory": [],
+ "calls": 1709,
+ "null_calls_differ": 0,
+ "null_output_differs": 18,
+ "items_changed_line_ran_faulty": 1071,
+ "items_function_differs": 0,
+ "items_output_differs": 23,
+ "example_items": [],
+ "lines_clean": [
+  "qiskit/transpiler/passes/layout/vf2_layout.py:163",
+  "qiskit/transpiler/passes/layout/vf2_layout.py:289",
+  "qiskit/transpiler/passes/layout/vf2_post_layout.py:362",
+  "qiskit/transpiler/passes/layout/vf2_post_layout.py:363",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:32",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:33",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:34",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:35",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:36",
+  "qiskit/transpiler/passes/layout/vf2_utils.py:37"
+ ],
+ "lines_faulty": [
+  "qiskit/transpiler/passes/layout/vf2_layout.py:162",
+  "qiskit/transpiler/passes/layout/vf2_layout.py:288",
+  "qiskit/transpiler/passes/layout/vf2_post_layout.py:362"
+ ],
+ "trigger_items_beyond_null": 0
+}

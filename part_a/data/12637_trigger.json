@@ -1,0 +1,28 @@
+{
+ "fault": "12637",
+ "base": "1.2.4",
+ "live_items": 24702,
+ "items_killed_by_memory": [],
+ "clean_fingerprints_equal_to_record": 24494,
+ "items_changed_function_ran": 1528,
+ "items_changed_line_ran_clean": 1528,
+ "items_not_traced_memory": [],
+ "calls": 22185,
+ "null_calls_differ": 35,
+ "null_output_differs": 0,
+ "items_changed_line_ran_faulty": 0,
+ "items_function_differs": 37,
+ "items_output_differs": 1,
+ "example_items": [
+  "TX|F0.008|disjoint",
+  "TX|F0.025|disjoint",
+  "TX|F0.026|disjoint",
+  "TX|F0.052|disjoint",
+  "TX|F0.056|disjoint"
+ ],
+ "lines_clean": [
+  "qiskit/dagcircuit/dagcircuit.py:1368"
+ ],
+ "lines_faulty": [],
+ "trigger_items_beyond_null": 11
+}

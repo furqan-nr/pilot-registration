@@ -1,0 +1,27 @@
+{
+ "crates/transpiler/src/passes/remove_identity_equiv.rs:239": [
+  4936,
+  0,
+  "let old_phase = dag.global_phase().clone();"
+ ],
+ "crates/transpiler/src/passes/remove_identity_equiv.rs:240": [
+  4936,
+  0,
+  "dag.set_global_phase_f64(0.0);"
+ ],
+ "crates/transpiler/src/passes/remove_identity_equiv.rs:244": [
+  4936,
+  0,
+  "py.detach(|| run_remove_identity_equiv(dag, approx_degree, target))?;"
+ ],
+ "crates/transpiler/src/passes/remove_identity_equiv.rs:246": [
+  4936,
+  0,
+  "dag.add_global_phase(&old_phase)?;"
+ ],
+ "crates/transpiler/src/passes/remove_identity_equiv.rs:247": [
+  4936,
+  0,
+  "Ok(())"
+ ]
+}

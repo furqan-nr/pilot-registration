@@ -1,0 +1,11 @@
+{
+ "fault": "14716",
+ "base": "2.2.3",
+ "live_items": 28256,
+ "items_killed_by_memory": [
+  "PX|G20261203.11|BasicSwap|low"
+ ],
+ "clean_fingerprints_equal_to_record": 28044,
+ "items_changed_function_ran": 0,
+ "items_changed_line_ran_clean": 0
+}

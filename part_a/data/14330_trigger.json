@@ -1,0 +1,26 @@
+{
+ "fault": "14330",
+ "base": "2.1.2",
+ "live_items": 27242,
+ "items_killed_by_memory": [
+  "PX|G20261203.11|BasicSwap|low"
+ ],
+ "clean_fingerprints_equal_to_record": 27086,
+ "items_changed_function_ran": 454,
+ "items_changed_line_ran_clean": 454,
+ "items_not_traced_memory": [],
+ "calls": 454,
+ "null_calls_differ": 0,
+ "null_output_differs": 0,
+ "items_changed_line_ran_faulty": 454,
+ "items_function_differs": 0,
+ "items_output_differs": 0,
+ "example_items": [],
+ "lines_clean": [
+  "qiskit/transpiler/passes/scheduling/alignments/check_durations.py:62"
+ ],
+ "lines_faulty": [
+  "qiskit/transpiler/passes/scheduling/alignments/check_durations.py:62"
+ ],
+ "trigger_items_beyond_null": 0
+}

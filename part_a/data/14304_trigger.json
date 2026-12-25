@@ -1,0 +1,8 @@
+{
+ "fault": "14304",
+ "base": "2.0.3",
+ "live_items": 26546,
+ "clean_fingerprints_equal_to_record": 26425,
+ "items_changed_function_ran": 0,
+ "items_changed_line_ran_clean": 0
+}
